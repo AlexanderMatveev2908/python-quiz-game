@@ -1,0 +1,32 @@
+[
+  {
+    "question": "Which SQL statement is used to retrieve data from a database?",
+    "answers": ["GET", "EXTRACT", "SELECT", "FETCH"],
+    "correct": "SELECT"
+  },
+  {
+    "question": "Which clause is used to filter rows in a SELECT query?",
+    "answers": ["WHERE", "GROUP BY", "ORDER BY", "LIMIT"],
+    "correct": "WHERE"
+  },
+  {
+    "question": "Which SQL command is used to add new data into a table?",
+    "answers": ["ADD", "INSERT INTO", "UPDATE", "CREATE"],
+    "correct": "INSERT INTO"
+  },
+  {
+    "question": "Which keyword sorts the result of a query in ascending or descending order?",
+    "answers": ["ORDER BY", "SORT", "GROUP", "FILTER"],
+    "correct": "ORDER BY"
+  },
+  {
+    "question": "What does the * symbol represent in a SELECT statement?",
+    "answers": [
+      "Select only primary key columns",
+      "Select all columns",
+      "Select only numeric columns",
+      "Select only text columns"
+    ],
+    "correct": "Select all columns"
+  }
+]
