@@ -3,7 +3,7 @@ from pathlib import Path
 import sys
 from typing import Callable, Type
 
-from app.lib.ctx import Question
+from app.lib.ctx import Ctx, Question
 from app.lib.dev.error import ErrApp
 from app.lib.lib_log import LibLog
 from app.paperwork.choice_t import ChoiceT
@@ -50,7 +50,7 @@ class Core:
 
     @classmethod
     def choice_asw(cls: Type["Core"]) -> ChoiceT:
-        msg_err: str = "invalid choice"
+        msg_err: str = "invalid input! Please enter A, B, C or D."
 
         def cb() -> ChoiceT:
             ch: str = input("Enter your answer (A, B, C, or D): ").strip().lower()
@@ -63,3 +63,17 @@ class Core:
             return as_enum
 
         return cls.__in_loop(cb, msg_err)
+
+    @classmethod
+    def manage_answer(cls: Type["Core"], ctx: Ctx, q: Question, us_ch: ChoiceT) -> None:
+        ctx.inc_asked()
+        right_one: ChoiceT = ChoiceT.from_question(q)
+
+        if us_ch == right_one:
+            ctx.inc_score()
+            print("🎉 Correct")
+        else:
+            print("❌ Incorrect")
+            print(f"The correct answer is: {right_one.value.upper()}) {q.correct}")
+
+        print(f"Current score: {ctx.pretty_score()}")

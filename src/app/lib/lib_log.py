@@ -1,6 +1,6 @@
 from typing import Callable, Type
 
-from app.lib.ctx import Question
+from app.lib.ctx import Ctx, Question
 from app.paperwork.choice_t import ChoiceT
 from app.paperwork.types import T
 
@@ -10,6 +10,10 @@ class LibLog:
     @classmethod
     def tab(cls: Type["LibLog"]) -> None:
         print("\t")
+
+    @classmethod
+    def div(cls: Type["LibLog"], multiplier: int) -> str:
+        return "=" * multiplier
 
     @classmethod
     def double_tab(cls: Type["LibLog"]) -> None:
@@ -36,3 +40,18 @@ class LibLog:
             SPACE: str = " " * 2
             asw: str = q.answers[idx]
             print(f"{SPACE} {ch.value.upper()}) {asw}")
+
+    @classmethod
+    def final_score(cls: Type["LibLog"], ctx: Ctx) -> None:
+        for _ in range(0, 2):
+            cls.tab()
+
+        print(cls.div(50))
+        print("Quiz Results")
+        print(cls.div(50))
+        print(f"Score: {ctx.pretty_score()}")
+        print(f"Percentage: {ctx.as_perc()}")
+
+        cls.double_tab()
+
+        print("✌🏼 Thanks for playing!")
